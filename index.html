@@ -138,7 +138,7 @@ header .btn{min-height:40px;padding:0 18px;font-size:15px}
 .feat p{margin:0;color:#d6dfde;font-size:16px}
 @media(max-width:760px){.feat{grid-template-columns:1fr}.feat article{min-height:440px}}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.gal img{flex:none;width:min(300px,76vw);aspect-ratio:1;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:var(--bg2)}
+.gal img{flex:none;height:min(380px,88vw);width:auto;border-radius:14px;scroll-snap-align:start;background:var(--bg2)}
 .galnav{display:flex;gap:10px;margin-top:14px}
 .galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
 
@@ -224,6 +224,85 @@ footer img{height:44px;width:auto}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
 
+/* NO LIMITS LAB – interactive 3D sections (js/x3d.js) */
+.x3d-sec{padding:72px 0}
+.x3d-sec.alt{background:var(--bg2)}
+.x3d-sec:not(.alt)+section{border-top:1px solid var(--line)}
+.x3d-eyebrow{margin:0 0 10px;color:var(--teal);font-size:14px;font-weight:700;letter-spacing:.14em;direction:ltr;text-align:right}
+.x3d{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.x3d-stage{position:relative;height:560px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#10302d 0%,var(--bg) 62%);box-shadow:0 0 0 1px var(--line)}
+.x3d-gl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.x3d-gl:active{cursor:grabbing}
+.x3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.x3d-label{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1.3;color:var(--ink);transition:opacity .25s;will-change:transform}
+.x3d-tick{color:var(--mute);font-size:12px;font-weight:700;transform-origin:center;padding-top:16px}
+.x3d-tick--name{color:var(--teal);letter-spacing:.04em}
+.x3d-tag{background:rgba(11,17,19,.84);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:700;margin-top:-6px}
+.x3d-tag--teal{border-color:var(--teal);color:var(--teal)}
+.x3d-tag--warn{border-color:var(--warn);color:var(--warn)}
+.x3d-tag--day{font-size:12px;padding:3px 8px;font-weight:500}
+.x3d-tag--day.is-changed{border-color:var(--teal);color:#fff;box-shadow:0 0 0 2px rgba(60,196,185,.25)}
+.x3d-tag--spot{font-size:12px;padding:3px 9px}
+.x3d-tag--runner{font-size:12px}
+.x3d-hint,.x3d-hud{position:absolute;font-size:13px;color:var(--mute);background:rgba(11,17,19,.78);border:1px solid var(--line);border-radius:999px;padding:6px 12px;pointer-events:none}
+.x3d-hint{bottom:14px;inset-inline-start:14px;transition:opacity .4s}
+.x3d-touched .x3d-hint{opacity:0}
+.x3d-hud{top:14px;inset-inline-start:14px;color:var(--ink);font-weight:700}
+.x3d-pause{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,17,19,.78);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.no3d .x3d-stage{height:auto;padding:26px;display:grid;place-items:center;text-align:center}
+.no3d .x3d-stage::after{content:"התצוגה התלת־ממדית לא נתמכת בדפדפן הזה – אבל הכלי שלידה עובד.";color:var(--mute);font-size:15px}
+.no3d .x3d-hint,.no3d .x3d-pause,.no3d .x3d-labels,.no3d .x3d-hud{display:none}
+.x3d-panel{display:grid;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.x3d-sec.alt .x3d-panel{background:var(--bg)}
+.x3d-sec.alt .x3d-panel .x3d-seg,.x3d-sec.alt .x3d-panel .x3d-stats div,.x3d-sec.alt .x3d-panel .x3d-km button,.x3d-sec.alt .x3d-panel .x3d-chips button:not([aria-pressed=true]),.x3d-sec.alt .x3d-days li{background:var(--bg2)}
+.x3d-seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px;background:var(--bg);border-radius:14px;padding:5px}
+.x3d-seg button,.x3d-chips button,.x3d-toggle{font:inherit;font-size:15px;font-weight:700;min-height:44px;border-radius:10px;border:0;background:transparent;color:var(--mute);cursor:pointer;padding:6px 10px;line-height:1.25}
+.x3d-seg button[aria-pressed=true]{background:var(--teal);color:#06201e}
+.x3d-chips{display:flex;flex-wrap:wrap;gap:8px}
+.x3d-chips button,.x3d-toggle{border:1px solid var(--line);background:var(--bg);border-radius:999px;color:var(--ink);padding:6px 14px}
+.x3d-chips button[aria-pressed=true],.x3d-toggle[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#06201e}
+.x3d input[type=range]{width:100%;accent-color:var(--teal);height:30px;margin:0}
+.x3d-field{display:grid;gap:4px}
+.x3d-field label{font-size:15px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.x3d-field output{color:var(--ink);font-weight:700}
+.x3d-km{display:flex;align-items:center;gap:10px}
+.x3d-km button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.x3d-km output{flex:1;text-align:center;font-size:24px;font-weight:800}
+.x3d-pill{display:inline-block;justify-self:start;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:1px solid currentColor;color:var(--teal)}
+.x3d-pill[data-level="1"]{color:var(--warn)}
+.x3d-pill[data-level="2"]{color:var(--danger)}
+.x3d-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.x3d-stats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.x3d-stats b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.x3d-stats span{font-size:13px;color:var(--mute)}
+.x3d-stats .is-danger b{color:var(--danger)}.x3d-stats .is-warn b{color:var(--warn)}
+.x3d-verdict{margin:0;font-size:16px;line-height:1.55;padding-inline-start:12px;border-inline-start:3px solid var(--teal)}
+.x3d-verdict[data-level="1"]{border-color:var(--warn)}.x3d-verdict[data-level="2"]{border-color:var(--danger)}
+.x3d-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.x3d-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px;vertical-align:-1px}
+.x3d-legend .is-plates i{background:repeating-linear-gradient(0deg,var(--c) 0 3px,transparent 3px 5px)}
+.x3d-note{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+.x3d-card h3{margin:0;font-size:19px;line-height:1.3}
+.x3d-card dl{margin:10px 0 0;display:none;gap:4px}
+.x3d-card.is-open dl{display:grid}
+.x3d-card dt{font-size:13px;color:var(--teal);font-weight:700}
+.x3d-card dd{margin:0 0 8px;font-size:15px;color:#d6dfde;line-height:1.55}
+.x3d-intro{margin:8px 0 0;color:var(--mute);font-size:15px}
+.x3d-card.is-open .x3d-intro{display:none}
+.x3d-meter{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.x3d-meter i{display:block;height:10px;background:var(--bg);border-radius:9px;overflow:hidden}
+.x3d-meter b{display:block;height:100%;width:60%;background:linear-gradient(270deg,var(--teal),var(--warn));border-radius:9px;transition:width .3s}
+.x3d-meter output{color:var(--ink);font-weight:700;min-width:5ch;text-align:end}
+.x3d-coach{margin:0;background:rgba(60,196,185,.08);border:1px solid rgba(60,196,185,.35);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.55;min-height:5.2em}
+.x3d-coach b{color:var(--teal)}
+.x3d-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.x3d-days li{background:var(--bg);border-radius:10px;border-top:3px solid var(--c);padding:6px 2px;display:grid;gap:2px;font-size:11px;line-height:1.25;transition:box-shadow .3s}
+.x3d-days b{font-size:13px}.x3d-days small{color:var(--mute)}
+.x3d-days li.is-changed{box-shadow:inset 0 0 0 1px var(--teal)}
+.x3d-cta{justify-content:center}
+@media(max-width:960px){.x3d{grid-template-columns:1fr}.x3d-stage{height:clamp(360px,104vw,520px)}}
+@media(max-width:480px){.x3d-panel{padding:16px}.x3d-stats b{font-size:22px}.x3d-days span{display:none}}
+
 /* Floating WhatsApp button */
 .whatsapp-float{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .whatsapp-float svg{width:30px;height:30px}
@@ -268,6 +347,45 @@ html[data-a11y-reduce-motion="true"] *{animation:none!important;transition:none!
  <div><b>4</b><span>מתאמנים שרצים איתי מחו״ל</span></div>
 </div>
 
+<section id="load" class="x3d-sec alt" aria-labelledby="load-h"><div class="w">
+ <p class="x3d-eyebrow">NO LIMITS LAB · 01</p>
+ <h2 id="load-h">למה רצים נפצעים? כי הגוף לא אוהב הפתעות</h2>
+ <p class="lead">כל עמודה היא שבוע ריצה. הקופסה השקופה סביבה היא מה שהגוף מוכן לספוג באותו שבוע, לפי מה שהוא התרגל אליו. כשהקילומטרים קופצים מהר מדי, העמודה פורצת את הקופסה, ושם מגיעות הפציעות.</p>
+ <div class="x3d" data-x3d="load">
+  <div class="x3d-stage" role="img" aria-label="תרשים תלת־ממדי של 12 שבועות ריצה עד יום המרוץ. כל שבוע הוא עמודה, וקופסה שקופה סביבו מסמנת את העומס הבטוח.">
+   <div class="x3d-labels" aria-hidden="true"></div>
+   <span class="x3d-hint" aria-hidden="true">גררו לסיבוב · לחצו על שבוע</span>
+   <button class="x3d-pause" type="button" aria-pressed="false" aria-label="עצירת האנימציה">❚❚</button>
+  </div>
+  <div class="x3d-panel">
+   <div class="x3d-seg" role="group" aria-label="בחירת תוכנית">
+    <button type="button" data-preset="typical" aria-pressed="true">ככה רוב הרצים מתאמנים</button>
+    <button type="button" data-preset="coach" aria-pressed="false">ככה אני בונה תוכנית</button>
+   </div>
+   <div class="x3d-field">
+    <label for="loadWeek">בחרו שבוע <output data-out="week">7</output></label>
+    <input id="loadWeek" type="range" min="1" max="12" value="7">
+   </div>
+   <div class="x3d-km">
+    <button type="button" data-km="-2" aria-label="פחות 2 ק״מ בשבוע הזה">−</button>
+    <output data-out="km" aria-live="polite">48 ק״מ</output>
+    <button type="button" data-km="2" aria-label="עוד 2 ק״מ בשבוע הזה">+</button>
+   </div>
+   <output class="x3d-pill" data-out="status" data-level="2">סיכון גבוה · פי 1.7 מהרגיל</output>
+   <div class="x3d-stats">
+    <div class="is-danger"><b data-out="danger">5</b><span>שבועות בסיכון</span></div>
+    <div class="is-warn"><b data-out="warn">1</b><span>על הקצה</span></div>
+    <div><b data-out="total">423</b><span>ק״מ בסך הכול</span></div>
+   </div>
+   <p class="x3d-verdict" data-out="verdict" data-level="2" aria-live="polite">5 שבועות שבהם הקילומטרים קופצים ביותר מ־50% מעל מה שהגוף התרגל אליו. שם מגיעים שין ספליט, דלקות בגידים וכאבי ברכיים.</p>
+   <ul class="x3d-legend" aria-label="מקרא">
+    <li><i style="--c:#3cc4b9"></i>בטוח</li><li><i style="--c:#e8a33d"></i>על הקצה</li><li><i style="--c:#ff5a4f"></i>סיכון גבוה</li>
+   </ul>
+   <p class="x3d-note">מודל מפושט להמחשה: כל שבוע מושווה לממוצע של ארבעת השבועות שלפניו. בתוכנית אמיתית מסתכלים גם על עצימות, שינה ותחושות.</p>
+  </div>
+ </div>
+</div></section>
+
 <section id="results"><div class="w">
  <h2>תוצאות אמיתיות של מתאמנים אמיתיים</h2>
  <p class="lead">מרתון ראשון, שיאים אישיים, וחזרה לריצה אחרי פציעה. ככה זה נראה כשעובדים עם תוכנית הדרגתית וליווי צמוד.</p>
@@ -292,6 +410,38 @@ html[data-a11y-reduce-motion="true"] *{animation:none!important;transition:none!
   <a class="btn" href="#contact">אני רוצה ליווי אונליין</a>
  </div>
  <figure><img src="images/dor.jpg" alt="דור ניב רץ ברחוב" loading="lazy"></figure>
+</div></section>
+
+<section id="plan" class="x3d-sec" aria-labelledby="plan-h"><div class="w">
+ <p class="x3d-eyebrow">NO LIMITS LAB · 02</p>
+ <h2 id="plan-h">תוכנית חיה, שמשתנה לפי השבוע שלכם</h2>
+ <p class="lead">תוכנית מהאינטרנט לא יודעת איך ישנתם אתמול. אני כן. בחרו מה קרה השבוע, ותראו איך הנתונים מהשעון מעדכנים את התוכנית – בדיוק כמו בליווי שלי.</p>
+ <div class="x3d" data-x3d="plan">
+  <div class="x3d-stage" role="img" aria-label="שבוע אימונים בתלת־ממד: שבעה ימים במעגל סביב שעון ריצה. גובה כל עמוד הוא אורך האימון, והצבע הוא סוג האימון.">
+   <div class="x3d-labels" aria-hidden="true"></div>
+   <span class="x3d-hint" aria-hidden="true">גררו כדי לסובב את השבוע</span>
+   <button class="x3d-pause" type="button" aria-pressed="false" aria-label="עצירת האנימציה">❚❚</button>
+  </div>
+  <div class="x3d-panel">
+   <div class="x3d-chips" role="group" aria-label="מה קרה השבוע">
+    <button type="button" data-sc="base" aria-pressed="true">השבוע המקורי</button>
+    <button type="button" data-sc="sleep" aria-pressed="false">😴 ישנתי 5 שעות</button>
+    <button type="button" data-sc="shin" aria-pressed="false">🦵 כאב קל בשוק</button>
+    <button type="button" data-sc="great" aria-pressed="false">🔥 האימון הלך מעולה</button>
+    <button type="button" data-sc="busy" aria-pressed="false">💼 שבוע עמוס בעבודה</button>
+   </div>
+   <p class="x3d-coach" aria-live="polite"><b>דור:</b> <span data-out="note">זה השבוע שתכננו: אינטרוולים בשני, ריצה ארוכה בשישי עם הקבוצה, אימון כוח, וריצות קלות שבונות בסיס.</span></p>
+   <ul class="x3d-days" data-out="days" aria-label="השבוע יום אחר יום"></ul>
+   <div class="x3d-stats" style="--n:3">
+    <div><b data-out="min">280</b><span>דקות אימון</span></div>
+    <div><b data-out="runs">5</b><span>ריצות</span></div>
+    <div><b data-out="changes">0</b><span>ימים שהשתנו</span></div>
+   </div>
+   <ul class="x3d-legend" aria-label="מקרא">
+    <li><i style="--c:#2fae9f"></i>ריצה קלה</li><li><i style="--c:#d4862a"></i>אינטרוולים</li><li><i style="--c:#6c86f0"></i>ריצה ארוכה</li><li class="is-plates"><i style="--c:#cfd6d4"></i>כוח</li><li><i style="--c:#3a4749"></i>מנוחה</li>
+   </ul>
+  </div>
+ </div>
 </div></section>
 
 <section id="group"><div class="w cl">
@@ -356,6 +506,44 @@ html[data-a11y-reduce-motion="true"] *{animation:none!important;transition:none!
  </div>
 </div></section>
 
+<section id="body" class="x3d-sec" aria-labelledby="body-h"><div class="w">
+ <p class="x3d-eyebrow">NO LIMITS LAB · 03</p>
+ <h2 id="body-h">איפה זה כואב – ולמה?</h2>
+ <p class="lead">בכל צעד עובר בגוף עומס של פי 2–3 ממשקל הגוף, ובריצה של 10 ק״מ יש כ־8,000–10,000 צעדים. לחצו על נקודה כדי להבין מה קורה בגוף, ומה עושים בתוכנית כדי שזה לא יקרה.</p>
+ <div class="x3d" data-x3d="body">
+  <div class="x3d-stage" role="img" aria-label="רץ בתלת־ממד עם חמש נקודות מהבהבות במקומות שבהם רצים נפצעים הכי הרבה: השוק, הברך, הצד החיצוני של הברך, גיד אכילס והעקב.">
+   <div class="x3d-labels" aria-hidden="true"></div>
+   <span class="x3d-hint" aria-hidden="true">גררו לסיבוב · לחצו על נקודה</span>
+   <button class="x3d-pause" type="button" aria-pressed="false" aria-label="עצירת האנימציה">❚❚</button>
+  </div>
+  <div class="x3d-panel">
+   <div class="x3d-chips" role="group" aria-label="בחירת פציעה">
+    <button type="button" data-inj="shin" aria-pressed="false">שין ספליט</button>
+    <button type="button" data-inj="knee" aria-pressed="false">ברך רצים</button>
+    <button type="button" data-inj="itb" aria-pressed="false">ITB – צד הברך</button>
+    <button type="button" data-inj="achilles" aria-pressed="false">גיד אכילס</button>
+    <button type="button" data-inj="foot" aria-pressed="false">כאב בעקב</button>
+   </div>
+   <article class="x3d-card" aria-live="polite">
+    <h3 data-out="title">לחצו על נקודה על הרץ</h3>
+    <p class="x3d-intro">חמש הנקודות המהבהבות הן המקומות שבהם רצים נפצעים הכי הרבה. כמעט כולן מתחילות מאותה סיבה: עומס שעלה מהר יותר ממה שהגוף הספיק להתחזק.</p>
+    <dl>
+     <dt>מה זה</dt><dd data-out="what"></dd>
+     <dt>למה זה קורה</dt><dd data-out="why"></dd>
+     <dt>מה עושים אצלי בתוכנית</dt><dd data-out="fix"></dd>
+    </dl>
+   </article>
+   <div class="x3d-field">
+    <label for="bodyCad">קדנס (צעדים לדקה) <output data-out="cad">165</output></label>
+    <input id="bodyCad" type="range" min="155" max="182" value="165">
+   </div>
+   <div class="x3d-meter"><span>עומס על הברך</span><i><b></b></i><output data-out="knee">נקודת ייחוס</output></div>
+   <button class="x3d-toggle" type="button" data-slow aria-pressed="false">🐢 הילוך איטי</button>
+   <p class="x3d-note">המידע כללי ולא מחליף אבחון. כאב שלא עובר אחרי כמה ימים – לרופא או לפיזיותרפיסט.</p>
+  </div>
+ </div>
+</div></section>
+
 <section id="faq"><div class="w">
  <h2>שאלות נפוצות</h2>
  <details><summary>אני מתחילים לגמרי, זה מתאים לי?</summary><p>כן. התוכנית נבנית מהנקודה שבה אתם נמצאים היום, ועולה בהדרגה – בלי קפיצות שמובילות לפציעה.</p></details>
@@ -363,6 +551,43 @@ html[data-a11y-reduce-motion="true"] *{animation:none!important;transition:none!
  <details><summary>אפשר להתאמן איתך מרחוק?</summary><p>בטח. הליווי האונליין עובד מכל מקום, עם תוכנית שבועית, מעקב אחרי הנתונים מהשעון וזמינות בוואטסאפ.</p></details>
  <details><summary>אני נוטים להיפצע, זה יעזור?</summary><p>זאת בדיוק המטרה. עומס הדרגתי, אימוני כוח והקשבה לגוף – כדי שתוכלו לרוץ לאורך זמן, בלי כאבים.</p></details>
  <details><summary>מה ההבדל בין זה לבין תוכנית מהאינטרנט?</summary><p>תוכנית מהאינטרנט לא יודעת איך ישנתם, מה כואב לכם ומה קרה באימון אתמול. אני כן – ומתאים את השבוע לפי זה.</p></details>
+</div></section>
+
+<section id="pace" class="x3d-sec alt" aria-labelledby="pace-h"><div class="w">
+ <p class="x3d-eyebrow">NO LIMITS LAB · 04</p>
+ <h2 id="pace-h">כמה מהר צריך לרוץ כדי לשבור את השיא?</h2>
+ <p class="lead">בחרו מרחק, הזמן שלכם היום וזמן היעד – ותראו את שני ה״אתם״ רצים זה מול זה. המרוץ כולו מוצג כהקפה אחת על המסלול.</p>
+ <div class="x3d" data-x3d="pace">
+  <div class="x3d-stage" role="img" aria-label="מסלול אתלטיקה בתלת־ממד ושני רצים: הקצב של היום מול קצב היעד, והפער ביניהם בקו הסיום.">
+   <div class="x3d-labels" aria-hidden="true"></div>
+   <div class="x3d-hud" aria-hidden="true"></div>
+   <span class="x3d-hint" aria-hidden="true">גררו לסיבוב המסלול</span>
+   <button class="x3d-pause" type="button" aria-pressed="false" aria-label="עצירת האנימציה">❚❚</button>
+  </div>
+  <div class="x3d-panel">
+   <div class="x3d-seg" role="group" aria-label="מרחק" style="--n:4">
+    <button type="button" data-race="5" aria-pressed="false">5 ק״מ</button>
+    <button type="button" data-race="10" aria-pressed="false">10 ק״מ</button>
+    <button type="button" data-race="21" aria-pressed="true">חצי מרתון</button>
+    <button type="button" data-race="42" aria-pressed="false">מרתון</button>
+   </div>
+   <div class="x3d-field">
+    <label for="paceNow">הזמן שלכם היום <output data-out="now">2:09:00</output></label>
+    <input id="paceNow" type="range" data-time="now" min="3900" max="12600" step="30" value="7740">
+   </div>
+   <div class="x3d-field">
+    <label for="paceGoal">זמן היעד <output data-out="goal">1:59:00</output></label>
+    <input id="paceGoal" type="range" data-time="goal" min="3900" max="12600" step="30" value="7140">
+   </div>
+   <div class="x3d-stats">
+    <div><b data-out="pnow">6:07</b><span>קצב היום לק״מ</span></div>
+    <div><b data-out="pgoal" style="color:var(--teal)">5:38</b><span>קצב היעד לק״מ</span></div>
+    <div><b data-out="gap" style="color:var(--warn)">1.6 ק״מ</b><span>פער בקו הסיום</span></div>
+   </div>
+   <p class="x3d-verdict" data-out="verdict" aria-live="polite">כדי לרדת מ־2:09:00 ל־1:59:00 צריך להוריד 28 שניות מכל קילומטר. זה לא קורה בריצה אחת. זה נבנה, שבוע אחרי שבוע.</p>
+   <a class="btn x3d-cta" href="#contact" data-pace-cta>אני רוצה תוכנית ליעד הזה</a>
+  </div>
+ </div>
 </div></section>
 
 <section id="contact"><div class="w">
@@ -424,7 +649,8 @@ const WA = '972524640456';
 /* Results gallery */
 const gal = document.getElementById('gal');
 const cards = ['חצי מרתון ראשון 1:34','שיא אישי בחצי 1:36','חצי מרתון שני 1:56','חצי מרתון רביעי 1:43','חצי מרתון שלישי 2:10','10 ק״מ 50:41 אחרי פציעה','10 ק״מ שיא חדש 45:21','מרתון ונציה – מרתון ראשון','חצי מרתון ראשון','10 ק״מ שיא חדש 45:05','חצי מרתון השרון 1:38:27'];
-gal.innerHTML = cards.map((t, i) => `<img src="images/r${i + 1}.jpg" alt="${t}" loading="lazy">`).join('');
+const fresh = [['n1','מזל – חצי מרתון ראשון, מקום 2 בקטגוריית גיל באילת'],['n2','עופרי – שיפור של 22 דקות בחצי מרתון חיפה'],['n3','תאמר – חצי מרתון חיפה בדרך לוולנסיה'],['n4','דרור – חצי מרתון לרנקה 1:42:32'],['n5','אביתר – 10 ק״מ ראשונים 52:35'],['n6','מ־3 ק״מ ל־15 ק״מ – בדרך לחצי מרתון אילת']];
+gal.innerHTML = fresh.map(([f, t]) => `<img src="images/${f}.jpg" alt="${t}" width="480" height="600" loading="lazy">`).join('') + cards.map((t, i) => `<img src="images/r${i + 1}.jpg" alt="${t}" width="600" height="600" loading="lazy">`).join('');
 const step = d => gal.scrollBy({ left: d * gal.clientWidth * .8, behavior: 'smooth' });
 document.getElementById('gn').onclick = () => step(-1);
 document.getElementById('gp').onclick = () => step(1);
@@ -484,6 +710,20 @@ linksInput.addEventListener('change', () => { links = linksInput.checked; store.
 motionInput.addEventListener('change', () => { motion = motionInput.checked; store.set(KEYS.motion, String(motion)); apply(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
 document.addEventListener('click', e => { if (!panel.hidden && !widget.contains(e.target)) setOpen(false); });
+}
+</script>
+<script type="module">
+/* NO LIMITS LAB: load the 3D labs only when the first one comes near the screen. */
+const labs = document.querySelectorAll('[data-x3d]');
+if (labs.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    import('./js/x3d.js?v=20261214')
+      .then(m => m.boot(labs))
+      .catch(err => { console.warn('[x3d]', err); labs.forEach(l => l.classList.add('no3d')); });
+  }, { rootMargin: '500px 0px' });
+  labs.forEach(l => io.observe(l));
 }
 </script>
 <script src="/matomo-events.js" defer></script>
