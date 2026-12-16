@@ -245,12 +245,6 @@ function setupA11yWidget() {
   });
 }
 
-setupNav();
-setupYear();
-setupLeadForm();
-setupA11yWidget();
-setupCookieBanner();
-setupLeadPopup();
 
 /* ========================================
    Lead Popup - מופיע אחרי 4 שניות
@@ -425,3 +419,11 @@ function loadAnalytics() {
   
   console.log("Analytics cookies accepted - ready to load tracking scripts");
 }
+
+// Init — runs last so every const above (e.g. COOKIE_CONSENT_KEY) is initialized
+setupNav();
+setupYear();
+setupLeadForm();
+setupA11yWidget();
+setupCookieBanner();
+setupLeadPopup();
